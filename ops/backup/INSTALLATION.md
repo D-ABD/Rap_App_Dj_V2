@@ -4,7 +4,7 @@ Ce complément précise la procédure Git de RAP_APP et remplace les instruction
 
 ## Préparer le commit
 
-Dans la branche Mac, conserver les trois scripts sous deploy/ et ranger les compléments ensemble, par exemple sous deploy/rotation/. Le module déjà versionné peut être ailleurs. Adapter C et M à leurs chemins Git. Préserver les octets et les fins de ligne LF. Vérifier le manifeste téléchargé avant ajout à Git puis examiner le diff, les modes et l'absence de secrets. Exclure les fichiers de configuration et les clés. Faire approuver le commit complet et les empreintes du module et de l'installateur par un canal indépendant. Ne pas déduire ces empreintes de la copie du VPS.
+Dans la branche Mac, conserver les trois scripts sous deploy/ et ranger les compléments ensemble, par exemple sous ops/backup/. Le module déjà versionné peut être ailleurs. Adapter C et M à leurs chemins Git. Préserver les octets et les fins de ligne LF. Vérifier le manifeste téléchargé avant ajout à Git puis examiner le diff, les modes et l'absence de secrets. Exclure les fichiers de configuration et les clés. Faire approuver le commit complet et les empreintes du module et de l'installateur par un canal indépendant. Ne pas déduire ces empreintes de la copie du VPS.
 
 ## Extraire et tester sous abd uniquement
 
@@ -15,8 +15,8 @@ set -euo pipefail
 umask 077
 test "$(id -un)" = abd
 REV=REMPLACER_PAR_LE_COMMIT_APPROUVE
-C=deploy/rotation
-M=deploy/rotation/rotation10.py
+C=ops/backup
+M=ops/backup/rotation10.py
 test "$(git rev-parse --verify "$REV^{commit}")" = "$REV"
 stage=$(mktemp -d /home/abd/rap-preflight.XXXXXXXX)
 for f in INSTALLATION.md install-module.py test_rotation.py SHA256SUMS; do
